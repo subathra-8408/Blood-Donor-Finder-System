@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Donor Details</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <span>🏥 Hospital Portal</span>
+    </header>
+
+    <main class="donor-page-container">
+
+        <!-- Page Heading -->
+        <section class="page-banner">
+            <h2>🩸 Available Donor Details</h2>
+            <p>Search and find available blood donors</p>
+        </section>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="donor-flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Search Section -->
+        <section class="donor-search-section">
+
+            <h2>🔍 Search Donors</h2>
+
+            <form action="{{ url_for('hospital_view_donors') }}" method="GET">
+
+                <div class="donor-search-fields">
+
+                    <!-- Blood Group -->
+                    <div class="search-field">
+                        <label>Blood Group</label>
+
+                        <select name="blood_group">
+
+                            <option value="">All Blood Groups</option>
+
+                            {% for group in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+
+                                <option value="{{ group }}"
+                                    {% if selected_blood_group == group %}selected{% endif %}>
+                                    {{ group }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <!-- City -->
+                    <div class="search-field">
+                        <label>City</label>
+
+                        <input
+                            type="text"
+                            name="city"
+                            placeholder="Enter City"
+                            value="{{ selected_city }}"
+                        >
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="donor-search-buttons">
+
+                    <button type="submit">
+                        🔍 Search
+                    </button>
+
+                    <a href="{{ url_for('hospital_view_donors') }}">
+                        <button type="button" class="clear-button">
+                            Clear
+                        </button>
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Donor Details Table -->
+        <section class="donor-table-section">
+
+            <h2>📋 Donor Information</h2>
+
+            {% if donors %}
+
+                <div class="table-responsive">
+
+                    <table class="donor-table">
+
+                        <thead>
+                            <tr>
+                                <th>Donor ID</th>
+                                <th>Full Name</th>
+                                <th>Age</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Availability</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in donors %}
+
+                            <tr>
+
+                                <td>{{ item.donor_id }}</td>
+
+                                <td>{{ item.full_name }}</td>
+
+                                <td>{{ item.age }}</td>
+
+                                <td>
+                                    <span class="blood-group-badge">
+                                        {{ item.blood_group }}
+                                    </span>
+                                </td>
+
+                                <td>{{ item.city }}</td>
+
+                                <td>
+
+                                    {% if item.availability == 1 %}
+
+                                        <span class="availability-available">
+                                            Available
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="availability-unavailable">
+                                            Not Available
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="no-donors-message">
+                    <h3>🩸 No Matching Donors Found</h3>
+                    <p>Try changing the blood group or city search.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Back Button -->
+        <div class="back-dashboard">
+
+            <a href="{{ url_for('hospital_dashboard') }}">
+                <button type="button">
+                    ← Back to Dashboard
+                </button>
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        ❤️ Blood Donor Finder System | Save Lives Together
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - Blood Donor Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="donor-profile-page">
+
+    <header class="donor-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <p>Donor Profile</p>
+    </header>
+
+    <main class="donor-profile-container">
+
+        <div class="donor-profile-heading">
+            <div class="donor-profile-icon">👤</div>
+            <h2>My Profile</h2>
+            <p>Your registered donor information</p>
+        </div>
+
+        <div class="donor-profile-card">
+
+            <div class="profile-blood-group">
+                <span>Blood Group</span>
+                <strong>{{ donor.blood_group }}</strong>
+            </div>
+
+            <table class="donor-profile-table">
+
+                <tr>
+                    <th>Full Name</th>
+                    <td>{{ donor.full_name }}</td>
+                </tr>
+
+                <tr>
+                    <th>Father's Name</th>
+                    <td>{{ donor.father_name }}</td>
+                </tr>
+
+                <tr>
+                    <th>Age</th>
+                    <td>{{ donor.age }}</td>
+                </tr>
+
+                <tr>
+                    <th>Height</th>
+                    <td>{{ donor.height }} cm</td>
+                </tr>
+
+                <tr>
+                    <th>Weight</th>
+                    <td>{{ donor.weight }} kg</td>
+                </tr>
+
+                <tr>
+                    <th>Blood Group</th>
+                    <td>{{ donor.blood_group }}</td>
+                </tr>
+
+                <tr>
+                    <th>City</th>
+                    <td>{{ donor.city }}</td>
+                </tr>
+
+                <tr>
+                    <th>Full Address</th>
+                    <td>{{ donor.full_address }}</td>
+                </tr>
+
+                <tr>
+                    <th>Phone Number</th>
+                    <td>{{ donor.phone_no }}</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>{{ donor.email }}</td>
+                </tr>
+
+                <tr>
+                    <th>Availability</th>
+                    <td>
+                        {% if donor.availability == 1 %}
+                            <span class="profile-available">Available</span>
+                        {% else %}
+                            <span class="profile-not-available">Not Available</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+            </table>
+
+            <div class="donor-profile-actions">
+                <a href="/donor/dashboard" class="profile-back-btn">
+                    ← Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="donor-footer">
+        <p>Blood Donor Finder System | Save Lives, Donate Blood</p>
+    </footer>
+
+</body>
+</html>

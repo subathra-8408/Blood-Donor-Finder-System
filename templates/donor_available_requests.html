@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Blood Requests - Blood Donor Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="donor-requests-page">
+
+    <header class="donor-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <p>Available Blood Requests</p>
+    </header>
+
+    <main class="donor-requests-container">
+
+        <div class="donor-requests-heading">
+            <h2>Available Blood Donation Requests</h2>
+            <p>View hospital requests and respond based on your availability.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if requests %}
+
+            <div class="donor-requests-table-card">
+
+                <div class="table-responsive">
+
+                    <table class="donor-requests-table">
+
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Hospital Address</th>
+                                <th>Units Required</th>
+                                <th>Request Message</th>
+                                <th>Request Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in requests %}
+
+                            <tr>
+                                <td>{{ item.request_id }}</td>
+
+                                <td>
+                                    <span class="request-blood-group">
+                                        {{ item.blood_group }}
+                                    </span>
+                                </td>
+
+                                <td>{{ item.city }}</td>
+
+                                <td>{{ item.hospital_address }}</td>
+
+                                <td>{{ item.units_required }}</td>
+
+                                <td>{{ item.request_message }}</td>
+
+                                <td>{{ item.created_at }}</td>
+
+                                <td class="request-action-cell">
+
+                                    <form method="POST"
+                                          action="/donor/respond/{{ item.request_id }}">
+
+                                        <input type="hidden"
+                                               name="response_status"
+                                               value="Accepted">
+
+                                        <button type="submit"
+                                                class="request-accept-btn">
+                                            Accept
+                                        </button>
+
+                                    </form>
+
+                                    <form method="POST"
+                                          action="/donor/respond/{{ item.request_id }}">
+
+                                        <input type="hidden"
+                                               name="response_status"
+                                               value="Rejected">
+
+                                        <button type="submit"
+                                                class="request-reject-btn">
+                                            Reject
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="donor-no-requests">
+                <div class="no-request-icon">📭</div>
+                <h3>No Available Blood Requests</h3>
+                <p>Currently, there are no matching blood donation requests.</p>
+            </div>
+
+        {% endif %}
+
+        <div class="donor-requests-back">
+            <a href="/donor/dashboard">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="donor-footer">
+        <p>Blood Donor Finder System | Save Lives, Donate Blood</p>
+    </footer>
+
+</body>
+</html>

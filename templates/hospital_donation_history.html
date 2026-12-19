@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Donation History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="top-header">
+        <h1>Blood Donor Finder System</h1>
+        <p>Hospital Portal</p>
+    </header>
+
+    <section class="page-banner">
+        <h2>Hospital Donation History</h2>
+        <p>View donation records and update donation status</p>
+    </section>
+
+    <main class="hospital-history-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="hospital-history-section">
+
+            <h2>Donation Records</h2>
+
+            {% if history %}
+
+                <div class="table-responsive">
+
+                    <table class="donor-table">
+
+                        <thead>
+                            <tr>
+                                <th>Donation ID</th>
+                                <th>Donor ID</th>
+                                <th>Donor Name</th>
+                                <th>Blood Group</th>
+                                <th>Phone Number</th>
+                                <th>Request ID</th>
+                                <th>Donation Date</th>
+                                <th>Donation Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in history %}
+
+                            <tr>
+                                <td>{{ item.donation_id }}</td>
+                                <td>{{ item.donor_id }}</td>
+                                <td>{{ item.full_name }}</td>
+                                <td>{{ item.blood_group }}</td>
+                                <td>{{ item.phone_no }}</td>
+                                <td>{{ item.request_id }}</td>
+                                <td>{{ item.donation_date }}</td>
+
+                                <td>
+                                    {% if item.donation_status == 'Completed' %}
+                                        <span class="donation-completed">
+                                            Completed
+                                        </span>
+                                    {% else %}
+                                        <span class="donation-not-completed">
+                                            Not Completed
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td class="history-action-cell">
+
+                                    {% if item.donation_status == 'Not Completed' %}
+
+                                        <form method="POST"
+                                              action="/hospital/update-donation-status/{{ item.donation_id }}">
+
+                                            <input type="hidden"
+                                                   name="donation_status"
+                                                   value="Completed">
+
+                                            <button type="submit"
+                                                    class="mark-completed-btn">
+                                                Mark as Completed
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <span class="completed-action-text">
+                                            Completed
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>No Donation History Found</h3>
+                    <p>Confirmed donation records will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <div class="history-back-button">
+            <a href="{{ url_for('hospital_dashboard') }}"
+               class="back-dashboard-btn">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

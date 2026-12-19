@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <span>👤 Admin</span>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a href="{{ url_for('admin_dashboard') }}" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('admin_view_hospitals') }}">
+                🏥 View Hospital Details
+            </a>
+
+            <a href="{{ url_for('admin_view_donors') }}">
+                🩸 View Donor Details
+            </a>
+
+            <a href="{{ url_for('admin_logout') }}">
+                🚪 Logout
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+
+                <h2>Welcome, {{ admin_name }}!</h2>
+
+                <p>Together, we can save lives...</p>
+
+                <h3>Donate Blood, Save Life ❤️</h3>
+
+            </section>
+
+            <!-- Dashboard Heading -->
+            <h2 class="section-heading">
+                Admin Dashboard Overview
+            </h2>
+
+            <!-- Dashboard Count Cards -->
+            <section class="dashboard-cards">
+
+                <!-- Hospital Count -->
+                <div class="dashboard-card count-card">
+
+                    <h2>🏥</h2>
+
+                    <h3>Total Hospitals</h3>
+
+                    <p class="count-number">
+                        {{ hospital_count }}
+                    </p>
+
+                    <p>Registered Hospitals</p>
+
+                </div>
+
+                <!-- Donor Count -->
+                <div class="dashboard-card count-card">
+
+                    <h2>🩸</h2>
+
+                    <h3>Total Donors</h3>
+
+                    <p class="count-number">
+                        {{ donor_count }}
+                    </p>
+
+                    <p>Registered Donors</p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        ❤️ Blood Donor Finder System | Save Lives Together
+    </footer>
+
+</body>
+</html>

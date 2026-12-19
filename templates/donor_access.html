@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donor Login - Blood Donor Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">🩸</div>
+
+            <h1 class="auth-heading">Donor Login</h1>
+
+            <p class="auth-description">
+                Blood Donor Finder System
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <p class="auth-info">
+                Enter your registered phone number to receive an OTP.
+            </p>
+
+            <form method="POST" action="/donor/access">
+
+                <div class="auth-form-group">
+
+                    <label>Registered Phone Number</label>
+
+                    <input
+                        type="tel"
+                        name="phone_no"
+                        placeholder="Enter 10-digit phone number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    Send OTP
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+
+                <a href="/donor" class="auth-back-link">
+                    ← Back to Donor Access
+                </a>
+
+            </div>
+
+            <div class="auth-footer">
+                <a href="/" class="auth-back-link">
+                    Back to Home
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

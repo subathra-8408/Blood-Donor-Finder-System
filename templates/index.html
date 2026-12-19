@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Donor Finder System</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- Header -->
+    <header class="top-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <span>❤️ Save Lives Together</span>
+    </header>
+
+    <!-- Main Section -->
+    <main class="home-container">
+
+        <!-- Welcome Banner -->
+        <section class="home-banner">
+
+            <div class="home-content">
+
+                <p class="home-label">WELCOME TO OUR SYSTEM</p>
+
+                <h2>Donate Blood,<br>Save Life ❤️</h2>
+
+                <p class="home-description">
+                    Every Drop of Blood is Precious.
+                    Join our platform to connect blood donors
+                    with hospitals and help save lives.
+                </p>
+
+                <h3>Connecting Blood Donors with Hospitals</h3>
+
+            </div>
+
+            <div class="home-image">
+                <div class="blood-icon">🩸</div>
+                <h2>Be a Hero!</h2>
+                <p>Your Donation Can Make a Difference</p>
+                <div class="heart-icon">❤️</div>
+            </div>
+
+        </section>
+
+        <!-- Role Selection -->
+        <section class="role-section">
+
+            <h2>Choose Your Role</h2>
+
+            <p>Please select your role to continue</p>
+
+            <div class="role-cards">
+
+                <!-- Admin -->
+                <div class="role-card">
+
+                    <div class="role-icon">👨‍💼</div>
+
+                    <h3>Admin</h3>
+
+                    <p>Manage hospitals and donor information.</p>
+
+                    <a href="/admin">
+                        <button type="button">Continue as Admin</button>
+                    </a>
+
+                </div>
+
+                <!-- Hospital -->
+                <div class="role-card">
+
+                    <div class="role-icon">🏥</div>
+
+                    <h3>Hospital</h3>
+
+                    <p>Search available donors and manage blood requests.</p>
+
+                    <a href="/hospital">
+                        <button type="button">Continue as Hospital</button>
+                    </a>
+
+                </div>
+
+                <!-- Donor -->
+                <div class="role-card">
+
+                    <div class="role-icon">🩸</div>
+
+                    <h3>Donor</h3>
+
+                    <p>View blood requests and respond to hospitals.</p>
+
+                    <a href="/donor">
+                        <button type="button">Continue as Donor</button>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        ❤️ Blood Donor Finder System | Every Drop Counts
+    </footer>
+
+</body>
+</html>

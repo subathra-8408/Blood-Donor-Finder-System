@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donor Dashboard - Blood Donor Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="donor-dashboard-page">
+
+    <header class="donor-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <p>Donor Dashboard</p>
+    </header>
+
+    <main class="donor-dashboard-container">
+
+        <div class="donor-welcome">
+            <h2>Welcome, {{ donor_name }}!</h2>
+            <p>Thank you for being a life saver.</p>
+        </div>
+
+        <h2 class="donor-section-heading">Your Dashboard</h2>
+
+        <div class="donor-menu-grid">
+
+            <a href="/donor/profile" class="donor-menu-card">
+                <div class="donor-menu-icon">👤</div>
+                <h3>My Profile</h3>
+                <p>View your personal and donor details.</p>
+                <span>View Profile →</span>
+            </a>
+
+            <a href="/donor/available-requests" class="donor-menu-card">
+                <div class="donor-menu-icon">🩸</div>
+                <h3>Available Blood Requests</h3>
+                <p>Find hospitals requesting your blood group.</p>
+                <span>View Requests →</span>
+            </a>
+
+            <a href="{{ url_for('donor_my_responses') }}" class="donor-menu-card">
+                <div class="donor-menu-icon">📩</div>
+                <h3>My Responses</h3>
+                <p>Check your responses to hospital requests.</p>
+                <span>View Responses →</span>
+            </a>
+
+            <a href="/donor/donation-history" class="donor-menu-card">
+                <div class="donor-menu-icon">📋</div>
+                <h3>Donation History</h3>
+                <p>View your previous donation records.</p>
+                <span>View History →</span>
+            </a>
+
+        </div>
+
+        <div class="donor-logout-section">
+            <a href="/donor/logout" class="donor-logout-btn">
+                Logout
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="donor-footer">
+        <p>Blood Donor Finder System | Save Lives, Donate Blood</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Donor Responses</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="top-header">
+        <h1>Blood Donor Finder System</h1>
+        <p>Hospital Portal</p>
+    </header>
+
+    <section class="page-banner">
+        <h2>Donor Responses</h2>
+        <p>View donor responses and confirm accepted donors</p>
+    </section>
+
+    <main class="response-list-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="response-list-section">
+
+            <h2>Donor Response Details</h2>
+
+            {% if responses %}
+
+                <div class="table-responsive">
+                    <table class="donor-table">
+
+                        <thead>
+                            <tr>
+                                <th>Response ID</th>
+                                <th>Request ID</th>
+                                <th>Donor ID</th>
+                                <th>Donor Name</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Phone Number</th>
+                                <th>Response Status</th>
+                                <th>Hospital Confirmation</th>
+                                <th>Responded Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in responses %}
+                            <tr>
+                                <td>{{ item.response_id }}</td>
+                                <td>{{ item.request_id }}</td>
+                                <td>{{ item.donor_id }}</td>
+                                <td>{{ item.full_name }}</td>
+                                <td>{{ item.blood_group }}</td>
+                                <td>{{ item.city }}</td>
+                                <td>{{ item.phone_no }}</td>
+
+                                <td>
+                                    {% if item.response_status == 'Accepted' %}
+                                        <span class="response-status-accepted">Accepted</span>
+                                    {% elif item.response_status == 'Rejected' %}
+                                        <span class="response-status-rejected">Rejected</span>
+                                    {% else %}
+                                        <span class="response-status-pending">Pending</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.hospital_confirmation == 'Confirmed' %}
+                                        <span class="response-status-accepted">Confirmed</span>
+                                    {% elif item.hospital_confirmation == 'Not Selected' %}
+                                        <span class="response-status-rejected">Not Selected</span>
+                                    {% else %}
+                                        <span class="response-status-pending">Waiting</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ item.responded_at }}</td>
+
+                                <td class="response-action-cell">
+                                    {% if item.response_status == 'Accepted' and item.hospital_confirmation == 'Waiting' %}
+
+                                        <form method="POST"
+                                              action="/hospital/confirm-response/{{ item.response_id }}">
+
+                                            <button type="submit" class="confirm-donor-btn">
+                                                Confirm Donor
+                                            </button>
+
+                                        </form>
+
+                                    {% elif item.hospital_confirmation == 'Confirmed' %}
+
+                                        <span class="response-confirmed-text">Confirmed</span>
+
+                                    {% elif item.response_status == 'Rejected' %}
+
+                                        <span class="response-rejected-text">Rejected</span>
+
+                                    {% else %}
+
+                                        <span class="response-not-selected-text">Not Selected</span>
+
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>No Donor Responses Found</h3>
+                    <p>Donor responses will appear here when donors respond to your requests.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <div class="response-back-button">
+            <a href="{{ url_for('hospital_dashboard') }}" class="back-dashboard-btn">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

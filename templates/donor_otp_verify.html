@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP Verification - Blood Donor Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">🔐</div>
+
+            <h1 class="auth-heading">OTP Verification</h1>
+
+            <p class="auth-description">
+                Blood Donor Finder System
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <p class="auth-info">
+                Enter the 6-digit OTP generated for your login.
+            </p>
+
+            <form method="POST" action="/donor/verify-otp">
+
+                <div class="auth-form-group">
+
+                    <label>Enter OTP</label>
+
+                    <input
+                        type="text"
+                        name="otp"
+                        placeholder="Enter 6-digit OTP"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        inputmode="numeric"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    Verify OTP
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                <a href="/donor/access" class="auth-back-link">
+                    ← Back to Login
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

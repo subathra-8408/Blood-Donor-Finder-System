@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Details</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="top-header">
+        <h1>Blood Donor Finder System</h1>
+        <p>Admin Portal</p>
+    </header>
+
+    <section class="page-banner">
+        <h2>Registered Donor Details</h2>
+        <p>View all registered blood donor information</p>
+    </section>
+
+    <main class="admin-details-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="admin-details-section">
+
+            <h2>Donor Information</h2>
+
+            {% if donors %}
+
+                <div class="table-responsive">
+
+                    <table class="donor-table">
+
+                        <thead>
+                            <tr>
+                                <th>Donor ID</th>
+                                <th>Full Name</th>
+                                <th>Father Name</th>
+                                <th>Age</th>
+                                <th>Height</th>
+                                <th>Weight</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Availability</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in donors %}
+                            <tr>
+                                <td>{{ item.donor_id }}</td>
+                                <td>{{ item.full_name }}</td>
+                                <td>{{ item.father_name }}</td>
+                                <td>{{ item.age }}</td>
+                                <td>{{ item.height }}</td>
+                                <td>{{ item.weight }}</td>
+                                <td>
+                                    <span class="admin-blood-group">
+                                        {{ item.blood_group }}
+                                    </span>
+                                </td>
+                                <td>{{ item.city }}</td>
+
+                                <td>
+                                    {% if item.availability == 1 %}
+                                        <span class="admin-available">
+                                            Available
+                                        </span>
+                                    {% else %}
+                                        <span class="admin-not-available">
+                                            Not Available
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>No Donors Registered Yet</h3>
+                    <p>Registered donor details will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <div class="admin-details-back">
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="back-dashboard-btn">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

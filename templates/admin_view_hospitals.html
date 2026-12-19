@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Details</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="top-header">
+        <h1>Blood Donor Finder System</h1>
+        <p>Admin Portal</p>
+    </header>
+
+    <section class="page-banner">
+        <h2>Registered Hospital Details</h2>
+        <p>View all registered hospitals in the system</p>
+    </section>
+
+    <main class="admin-details-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="admin-details-section">
+
+            <h2>Hospital Information</h2>
+
+            {% if hospitals %}
+
+                <div class="table-responsive">
+
+                    <table class="donor-table">
+
+                        <thead>
+                            <tr>
+                                <th>Hospital ID</th>
+                                <th>Hospital Name</th>
+                                <th>Address</th>
+                                <th>City</th>
+                                <th>Email</th>
+                                <th>Phone Number</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in hospitals %}
+                            <tr>
+                                <td>{{ item.hospital_id }}</td>
+                                <td>{{ item.hospital_name }}</td>
+                                <td>{{ item.address }}</td>
+                                <td>{{ item.city }}</td>
+                                <td>{{ item.email }}</td>
+                                <td>{{ item.phone_no }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>No Hospitals Registered Yet</h3>
+                    <p>Registered hospital details will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <div class="admin-details-back">
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="back-dashboard-btn">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <span>🏥 Hospital Portal</span>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a href="/hospital/dashboard" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="/hospital/view-donors">
+                🩸 View Donors
+            </a>
+
+            <a href="/hospital/create-request">
+                ➕ Create Blood Request
+            </a>
+
+            <a href="/hospital/view-requests">
+                📋 View Donation Requests
+            </a>
+
+            <a href="/hospital/view-responses">
+                💬 View Donor Responses
+            </a>
+
+            <a href="/hospital/donation-history">
+                📖 Donation History
+            </a>
+
+            <a href="/hospital/logout">
+                🚪 Logout
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+
+                <h2>Welcome, {{ hospital_name }}!</h2>
+
+                <p>
+                    Thank you for being a part of our blood donation network.
+                </p>
+
+                <h3>Together, We Can Save Lives ❤️</h3>
+
+            </section>
+
+            <!-- Dashboard Heading -->
+            <h2 class="section-heading">
+                Hospital Dashboard Overview
+            </h2>
+
+            <!-- Total Donor Statistics -->
+            <section class="dashboard-cards">
+
+                <!-- Total Registered Donors -->
+                <div class="dashboard-card count-card">
+
+                    <h2>🩸</h2>
+
+                    <h3>Total Registered Donors</h3>
+
+                    <p class="count-number">
+                        {{ total_donors }}
+                    </p>
+
+                    <p>Donors Registered in the System</p>
+
+                </div>
+
+                <!-- Total Available Donors -->
+                <div class="dashboard-card count-card">
+
+                    <h2>❤️</h2>
+
+                    <h3>Total Available Donors</h3>
+
+                    <p class="count-number">
+                        {{ available_donors }}
+                    </p>
+
+                    <p>Donors Currently Available</p>
+
+                </div>
+
+            </section>
+
+            <!-- Blood Group Statistics -->
+            <h2 class="section-heading blood-heading">
+                Blood Group-wise Available Donors
+            </h2>
+
+            <section class="blood-group-cards">
+
+                {% for group, count in blood_group_counts.items() %}
+
+                <div class="blood-group-card">
+
+                    <div class="blood-group-icon">🩸</div>
+
+                    <h3>{{ group }}</h3>
+
+                    <p class="blood-count">{{ count }}</p>
+
+                    <span>Available Donors</span>
+
+                </div>
+
+                {% endfor %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        ❤️ Blood Donor Finder System | Save Lives Together
+    </footer>
+
+</body>
+</html>

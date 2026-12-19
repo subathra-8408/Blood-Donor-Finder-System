@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donation History - Blood Donor Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="donor-history-page">
+
+    <header class="donor-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <p>Donation History</p>
+    </header>
+
+    <main class="donor-history-container">
+
+        <div class="donor-history-heading">
+            <h2>My Donation History</h2>
+            <p>View your previous blood donation records.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if history %}
+
+            <div class="donor-history-card">
+
+                <div class="table-responsive">
+
+                    <table class="donor-history-table">
+
+                        <thead>
+                            <tr>
+                                <th>Donation ID</th>
+                                <th>Request ID</th>
+                                <th>Hospital Name</th>
+                                <th>City</th>
+                                <th>Donation Date</th>
+                                <th>Donation Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in history %}
+
+                            <tr>
+                                <td>{{ item.donation_id }}</td>
+
+                                <td>{{ item.request_id }}</td>
+
+                                <td>{{ item.hospital_name }}</td>
+
+                                <td>{{ item.city }}</td>
+
+                                <td>{{ item.donation_date }}</td>
+
+                                <td>
+                                    {% if item.donation_status == 'Completed' %}
+                                        <span class="history-completed">
+                                            Completed
+                                        </span>
+                                    {% else %}
+                                        <span class="history-not-completed">
+                                            Not Completed
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="donor-empty-history">
+                <div class="history-empty-icon">📋</div>
+                <h3>No Donation History Found</h3>
+                <p>Your donation records will appear here.</p>
+            </div>
+
+        {% endif %}
+
+        <div class="donor-history-back">
+            <a href="/donor/dashboard">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="donor-footer">
+        <p>Blood Donor Finder System | Save Lives, Donate Blood</p>
+    </footer>
+
+</body>
+</html>

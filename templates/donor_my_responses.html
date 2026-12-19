@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Responses - Blood Donor Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="donor-responses-page">
+
+    <header class="donor-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <p>My Responses</p>
+    </header>
+
+    <main class="donor-responses-container">
+
+        <div class="donor-responses-heading">
+            <h2>My Blood Request Responses</h2>
+            <p>View your responses and hospital confirmation status.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if responses %}
+
+            <div class="donor-responses-card">
+
+                <div class="table-responsive">
+
+                    <table class="donor-responses-table">
+
+                        <thead>
+                            <tr>
+                                <th>Response ID</th>
+                                <th>Request ID</th>
+                                <th>Hospital Name</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Hospital Address</th>
+                                <th>Units Required</th>
+                                <th>My Response</th>
+                                <th>Hospital Confirmation</th>
+                                <th>Responded At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in responses %}
+
+                            <tr>
+                                <td>{{ item.response_id }}</td>
+
+                                <td>{{ item.request_id }}</td>
+
+                                <td>{{ item.hospital_name }}</td>
+
+                                <td>
+                                    <span class="response-blood-group">
+                                        {{ item.blood_group }}
+                                    </span>
+                                </td>
+
+                                <td>{{ item.city }}</td>
+
+                                <td>{{ item.hospital_address }}</td>
+
+                                <td>{{ item.units_required }}</td>
+
+                                <td>
+                                    {% if item.response_status == 'Accepted' %}
+                                        <span class="response-accepted">
+                                            Accepted
+                                        </span>
+                                    {% elif item.response_status == 'Rejected' %}
+                                        <span class="response-rejected">
+                                            Rejected
+                                        </span>
+                                    {% else %}
+                                        <span class="response-pending">
+                                            {{ item.response_status }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.hospital_confirmation == 'Confirmed' %}
+                                        <span class="response-confirmed">
+                                            Confirmed
+                                        </span>
+                                    {% elif item.hospital_confirmation == 'Not Selected' %}
+                                        <span class="response-not-selected">
+                                            Not Selected
+                                        </span>
+                                    {% else %}
+                                        <span class="response-waiting">
+                                            {{ item.hospital_confirmation }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ item.responded_at }}</td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="donor-empty-responses">
+                <div class="response-empty-icon">📩</div>
+                <h3>No Responses Found</h3>
+                <p>You have not responded to any blood requests yet.</p>
+            </div>
+
+        {% endif %}
+
+        <div class="donor-responses-back">
+            <a href="/donor/dashboard">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="donor-footer">
+        <p>Blood Donor Finder System | Save Lives, Donate Blood</p>
+    </footer>
+
+</body>
+</html>

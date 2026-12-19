@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Donation Requests</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <h1>🩸 Blood Donor Finder System</h1>
+        <span>🏥 Hospital Portal</span>
+    </header>
+
+    <main class="request-list-container">
+
+        <!-- Page Banner -->
+        <section class="page-banner">
+            <h2>📋 My Blood Donation Requests</h2>
+            <p>View and track all your hospital blood requests</p>
+        </section>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="donor-flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Requests Table -->
+        <section class="request-list-section">
+
+            <h2>🩸 Donation Request Details</h2>
+
+            {% if requests %}
+
+                <div class="table-responsive">
+
+                    <table class="donor-table">
+
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Hospital Address</th>
+                                <th>Units Required</th>
+                                <th>Request Message</th>
+                                <th>Status</th>
+                                <th>Created Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in requests %}
+
+                            <tr>
+
+                                <td>{{ item.request_id }}</td>
+
+                                <td>
+                                    <span class="blood-group-badge">
+                                        {{ item.blood_group }}
+                                    </span>
+                                </td>
+
+                                <td>{{ item.city }}</td>
+
+                                <td>{{ item.hospital_address }}</td>
+
+                                <td>{{ item.units_required }}</td>
+
+                                <td>{{ item.request_message or '-' }}</td>
+
+                                <td>
+
+                                    {% if item.status == 'Pending' %}
+
+                                        <span class="request-status-pending">
+                                            Pending
+                                        </span>
+
+                                    {% elif item.status == 'Completed' %}
+
+                                        <span class="request-status-completed">
+                                            Completed
+                                        </span>
+
+                                    {% elif item.status == 'Cancelled' %}
+
+                                        <span class="request-status-cancelled">
+                                            Cancelled
+                                        </span>
+
+                                    {% else %}
+
+                                        {{ item.status }}
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>{{ item.created_at }}</td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="no-donors-message">
+
+                    <h3>📋 No Donation Requests Found</h3>
+
+                    <p>You have not created any blood donation requests yet.</p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Back Button -->
+        <div class="back-dashboard">
+
+            <a href="{{ url_for('hospital_dashboard') }}">
+                <button type="button">
+                    ← Back to Dashboard
+                </button>
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        ❤️ Blood Donor Finder System | Save Lives Together
+    </footer>
+
+</body>
+</html>

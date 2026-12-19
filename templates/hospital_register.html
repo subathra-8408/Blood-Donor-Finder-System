@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Registration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <header class="top-header">
+        <h1>Blood Donor Finder System</h1>
+        <p>Connecting Blood Donors with Hospitals</p>
+    </header>
+
+    <main class="auth-container">
+
+        <div class="auth-card hospital-register-card">
+
+            <div class="auth-heading">
+                <div class="auth-icon">🏥</div>
+                <h2>Hospital Registration</h2>
+                <p>Register your hospital to connect with blood donors</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/hospital/register">
+
+                <div class="auth-form-group">
+                    <label>Hospital ID</label>
+                    <input type="text" name="hospital_id"
+                           placeholder="Enter Hospital ID" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Hospital Name</label>
+                    <input type="text" name="hospital_name"
+                           placeholder="Enter Hospital Name" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Create Password" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm_password"
+                           placeholder="Confirm Password" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Address</label>
+                    <textarea name="address"
+                              placeholder="Enter Hospital Address"
+                              rows="3" required></textarea>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>City</label>
+                    <input type="text" name="city"
+                           placeholder="Enter City" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Email</label>
+                    <input type="email" name="email"
+                           placeholder="Enter Email Address" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone_no"
+                           placeholder="Enter 10-digit Phone Number"
+                           pattern="[0-9]{10}"
+                           maxlength="10" required>
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    Register Hospital
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                <p>Already registered? <a href="/hospital/login">Login Here</a></p>
+                <a href="/hospital" class="auth-back-link">Back</a>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
